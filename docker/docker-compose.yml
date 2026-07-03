@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  pneumonia-dev:
+    container_name: pneumonia-dev
+
+    build:
+      context: .
+
+    restart: unless-stopped
+
+    volumes:
+      - ../workspace:/workspace
+
+    ports:
+      - "8888:8888"
+
+    tty: true
+    stdin_open: true
