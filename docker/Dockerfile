@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y python3 python3-pip python3-venv openjd
 
 # variables java 
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-ENV PATH=$AJVA_HOME/bin:$PATH
+ENV PATH=$JAVA_HOME/bin:$PATH
 
 # SPARK
 ENV SPARK_VERSION=3.5.6
