@@ -1,0 +1,56 @@
+{
+    "validation_set_624": {
+        "NORMAL": {
+            "precision": 0.9578947368421052,
+            "recall": 0.3888888888888889,
+            "f1-score": 0.5531914893617021,
+            "support": 234.0
+        },
+        "PNEUMONIA": {
+            "precision": 0.7296786389413988,
+            "recall": 0.9897435897435898,
+            "f1-score": 0.8400435255712732,
+            "support": 390.0
+        },
+        "accuracy": 0.7644230769230769,
+        "macro avg": {
+            "precision": 0.843786687891752,
+            "recall": 0.6893162393162393,
+            "f1-score": 0.6966175074664877,
+            "support": 624.0
+        },
+        "weighted avg": {
+            "precision": 0.8152596756541638,
+            "recall": 0.7644230769230769,
+            "f1-score": 0.732474011992684,
+            "support": 624.0
+        }
+    },
+    "final_test_set_16": {
+        "NORMAL": {
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1-score": 0.7692307692307693,
+            "support": 8.0
+        },
+        "PNEUMONIA": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1-score": 0.8421052631578947,
+            "support": 8.0
+        },
+        "accuracy": 0.8125,
+        "macro avg": {
+            "precision": 0.8636363636363636,
+            "recall": 0.8125,
+            "f1-score": 0.8056680161943319,
+            "support": 16.0
+        },
+        "weighted avg": {
+            "precision": 0.8636363636363636,
+            "recall": 0.8125,
+            "f1-score": 0.8056680161943319,
+            "support": 16.0
+        }
+    }
+}

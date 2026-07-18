@@ -1,253 +1,85 @@
-# Git Workflow
+# Pneumonia Detection Project
 
-## Overview
+Ce projet combine un notebook Jupyter pour l’ingestion et l’entraînement d’un modèle CNN, ainsi qu’une application Streamlit pour faire des prédictions sur de nouvelles radiographies.
 
-This project uses the following Git workflow:
+## Contenu du projet
 
-- `main` contains stable and production-ready code.
-- `dev` is the integration branch where validated developments are merged.
-- Each new feature or functionality is developed in its own dedicated branch created from `dev`.
-- Once a feature is fully developed and tested, it is merged back into `dev`.
-- When all planned features are validated in `dev`, the branch is merged into `main` for release.
+- Notebook : [workspace/notebooks/pneum-detect.ipynb](workspace/notebooks/pneum-detect.ipynb)
+  - ingestion des images depuis le dataset source,
+  - transformation en dataset Parquet,
+  - nettoyage et préparation des données,
+  - entraînement d’un modèle CNN,
+  - évaluation et sauvegarde des métriques.
 
----
+- Application Streamlit : [app.py](app.py)
+  - chargement du modèle entraîné,
+  - upload d’une image radiographique,
+  - prétraitement de l’image,
+  - prédiction de la présence de pneumonie.
 
-# Branch Structure
+## Prérequis
 
-```text
-main
- │
- └── dev
-      │
-      ├── dev/feature-1
-      ├── dev/feature-2
-      ├── dev/feature-3
-      └── ...
-```
-
----
-
-# Branch Roles
-
-## main
-
-The `main` branch contains only stable and validated code.
-
-### Rules
-
-- Production-ready code only.
-- No direct development.
-- No direct commits.
-- Updated only through merges from `dev`.
-
----
-
-## dev
-
-The `dev` branch serves as the integration branch.
-
-### Purpose
-
-- Centralize validated developments.
-- Perform integration testing.
-- Prepare future releases.
-
-### Rules
-
-- Developers do not work directly on `dev`.
-- Features are merged into `dev` only after validation.
-
----
-
-## Feature Branches
-
-Every new functionality must be developed in a dedicated branch created from `dev`.
-
-### Naming Convention
-
-```text
-dev/<feature-name>
-```
-
-### Examples
-
-```text
-dev/login
-dev/customer-search
-dev/data-export
-dev/report-generation
-```
-
-Each branch must contain only the code related to its specific functionality.
-
----
-
-# Development Workflow
-
-## Step 1 - Create a Feature Branch
-
-Always start from the latest version of `dev`.
+Avant de lancer le projet, il faut installer les dépendances Python suivantes :
 
 ```bash
-git checkout dev
-git pull origin dev
+pip install streamlit tensorflow numpy pandas pillow matplotlib pyspark scikit-learn
 ```
 
-Create the feature branch:
+## Exécution du notebook
+
+Ouvrir le notebook dans Jupyter ou VS Code et exécuter les cellules dans l’ordre.
 
 ```bash
-git checkout -b dev/my-feature
+jupyter notebook workspace/notebooks/pneum-detect.ipynb
 ```
 
-Example:
+## Exécution de l’application Streamlit
+
+Depuis la racine du projet :
 
 ```bash
-git checkout -b dev/customer-search
+streamlit run app.py
 ```
 
----
+L’application sera disponible dans votre navigateur à l’adresse indiquée par Streamlit.
 
-## Step 2 - Develop the Feature
+## Utilisation
 
-Implement the required functionality inside the feature branch.
+1. Exécuter le notebook pour entraîner le modèle et générer les fichiers dans les dossiers models/ et artifacts/.
+2. Lancer l’application Streamlit.
+3. Uploader une image de radiographie.
+4. Consulter la prédiction et le niveau de confiance.
 
-Commit regularly:
+## Docker (optionnel)
+
+Un environnement Docker peut être utilisé pour exécuter l’application plus facilement.
+
+### Construire l’image
 
 ```bash
-git add .
-git commit -m "Implement customer search feature"
+docker build -t pneumonia-app .
 ```
 
-Push the branch:
+### Lancer le conteneur
 
 ```bash
-git push origin dev/customer-search
+docker run -p 8501:8501 pneumonia-app
 ```
 
----
-
-## Step 3 - Validate the Feature
-
-Before merging, ensure that:
-
-- The code compiles successfully.
-- Unit tests pass.
-- Functional tests pass.
-- Code review has been completed.
-- The feature behaves as expected.
-
----
-
-## Step 4 - Merge into Dev
-
-Once the functionality is fully operational and validated, merge it into `dev`.
+Ensuite, ouvrir l’URL suivante :
 
 ```text
-dev/customer-search
-         ↓
-        dev
+http://localhost:8501
 ```
 
-Example:
-
-```bash
-git checkout dev
-git pull origin dev
-git merge dev/customer-search
-git push origin dev
-```
-
-Or create a Pull Request / Merge Request:
+## Structure principale
 
 ```text
-Source : dev/customer-search
-Target : dev
-```
-
----
-
-## Step 5 - Repeat for Every Feature
-
-Each new functionality follows the same process.
-
-Example:
-
-```text
-dev/login
-      ↓
-     dev
-
-dev/data-export
-      ↓
-     dev
-
-dev/report-generation
-      ↓
-     dev
-```
-
-The `dev` branch progressively accumulates all validated functionalities.
-
----
-
-## Step 6 - Release to Main
-
-Once all planned functionalities are validated in `dev`:
-
-```text
-dev
- ↓
-main
-```
-
-Merge `dev` into `main`.
-
-```bash
-git checkout main
-git pull origin main
-git merge dev
-git push origin main
-```
-
-Or through a Pull Request:
-
-```text
-Source : dev
-Target : main
-```
-
----
-
-# Complete Workflow Example
-
-```text
-main
- │
- └── dev
-      │
-      └── dev/customer-search
-```
-
-### Development
-
-```bash
-git checkout -b dev/customer-search
-```
-
-Develop, test, and commit:
-
-```bash
-git add .
-git commit -m "Add customer search"
-git push origin dev/customer-search
-```
-
-### Integration
-
-```text
-dev/customer-search
-         ↓
-        dev
+app.py
+workspace/notebooks/pneum-detect.ipynb
+models/
+artifacts/
+data/
 ```
 
 ### Release
